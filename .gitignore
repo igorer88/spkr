@@ -1,0 +1,12 @@
+.DS_Store
+/.build
+/Packages
+/*.xcodeproj
+xcuserdata/
+.swiftpm/
+DerivedData/
+*.ipa
+*.dSYM.zip
+*.hmap
+*.app
+*.mobileprovision
