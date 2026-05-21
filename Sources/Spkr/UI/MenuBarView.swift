@@ -1,5 +1,4 @@
 import SwiftUI
-import CoreAudio
 
 struct MenuBarView: View {
     @ObservedObject var audioManager = AudioDeviceManager.shared
@@ -19,22 +18,26 @@ struct MenuBarView: View {
                 .foregroundColor(.secondary)
                 .padding(.horizontal, 4)
             
-            ForEach(audioManager.outputDevices) { device in
-                Button(action: {
-                    selectDevice(device)
-                }) {
-                    HStack {
-                        Text(device.name)
-                            .lineLimit(1)
-                        Spacer()
-                        if audioManager.defaultOutputDevice?.id == device.id {
-                            Image(systemName: "checkmark")
-                                .foregroundColor(.accentColor)
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 2) {
+                    ForEach(audioManager.outputDevices) { device in
+                        Button(action: {
+                            selectDevice(device)
+                        }) {
+                            HStack {
+                                Text(device.name)
+                                    .lineLimit(1)
+                                Spacer()
+                                if audioManager.defaultOutputDevice?.id == device.id {
+                                    Image(systemName: "checkmark")
+                                        .foregroundColor(.accentColor)
+                                }
+                            }
+                            .contentShape(Rectangle())
                         }
+                        .buttonStyle(.plain)
                     }
-                    .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
             }
         }
     }

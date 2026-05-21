@@ -7,6 +7,7 @@ final class ShortcutManager: ObservableObject {
     
     @Published var registeredShortcuts: [HotKey] = []
     
+    private var shortcutIdentifiers: [String: HotKey] = [:]
     private var shortcutCallbacks: [String: () -> Void] = [:]
     
     private init() {}
@@ -19,15 +20,20 @@ final class ShortcutManager: ObservableObject {
         }
         
         registeredShortcuts.append(hotKey)
+        shortcutIdentifiers[identifier] = hotKey
         shortcutCallbacks[identifier] = callback
     }
     
     func unregisterAll() {
         registeredShortcuts.removeAll()
+        shortcutIdentifiers.removeAll()
         shortcutCallbacks.removeAll()
     }
     
     func unregisterShortcut(identifier: String) {
         shortcutCallbacks.removeValue(forKey: identifier)
+        if let hotKey = shortcutIdentifiers.removeValue(forKey: identifier) {
+            registeredShortcuts.removeAll { $0 === hotKey }
+        }
     }
 }
