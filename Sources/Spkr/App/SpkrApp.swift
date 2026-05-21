@@ -16,7 +16,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusBarController = StatusBarController()
-        AudioDeviceManager.shared.refreshDevices()
     }
     
     func applicationWillTerminate(_ notification: Notification) {
